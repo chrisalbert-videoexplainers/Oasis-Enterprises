@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oasis Enterprises Academy - FMCSA Approved CDL Training</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #d4af37;
+            --accent-hover: #b8941f;
+            --text: #0f172a;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --bg: #ffffff;
+            --bg-secondary: #f8fafc;
+            --border: #e2e8f0;
+            --success: #059669;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255,255,255,0.95);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo-badge::before {
+            content: 'OASIS';
+            position: absolute;
+            top: 6px;
+            font-size: 5px;
+            color: var(--accent);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-badge::after {
+            content: 'ACADEMY';
+            position: absolute;
+            bottom: 6px;
+            font-size: 4px;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .logo-inner {
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.125rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+        }
+
+        .logo-subtitle {
+            font-size: 0.625rem;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.2s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.625rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+            color: white;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(212,175,55,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.03) 0%, transparent 40%);
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.75rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content .highlight {
+            color: var(--accent);
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.8;
+            line-height: 1.7;
+            font-weight: 400;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+        }
+
+        .badge-icon {
+            width: 20px;
+            height: 20px;
+            background: rgba(212,175,55,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 0.625rem;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .course-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .course-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-secondary);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            width: 65%;
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .lesson-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.625rem 0;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .lesson-item:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: var(--success);
+            font-size: 1rem;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background: var(--bg-secondary);
+            padding: 2.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trust-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            color: var(--text);
+            font-size: 0.9375rem;
+            font-weight: 600;
+        }
+
+        .trust-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            color: var(--accent);
+            font-size: 1.125rem;
+            border: 1px solid var(--border);
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 6rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            border-color: var(--accent);
+        }
+
+        .course-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .course-image i {
+            font-size: 3.5rem;
+            color: white;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-tag {
+            display: inline-block;
+            background: rgba(212,175,55,0.1);
+            color: var(--accent-hover);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        .course-content h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .course-content p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .course-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--bg-secondary);
+            padding: 6rem 2rem;
+        }
+
+        .steps-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .step-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .step-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin: 0 auto 1.25rem;
+        }
+
+        .step-card h3 {
+            margin-bottom: 0.75rem;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-section p {
+            font-size: 1.125rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .btn-white {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .btn-white:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.25rem;
+            color: var(--accent);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--text-muted);
+            text-decoration: none;
+            line-height: 2.2;
+            transition: color 0.2s;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--primary-light);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .trust-badges {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .trust-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section-header h2 {
+                font-size: 1.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-badge">
+                    <div class="logo-inner">O</div>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Oasis Enterprises</span>
+                    <span class="logo-subtitle">Academy</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#courses">Programs</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#">Business Partners</a></li>
+                <li><a href="#">Resources</a></li>
+            </ul>
+            <a href="#" class="nav-cta">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Get Your <span class="highlight">CDL License</span> Online</h1>
+                <p class="hero-subtitle">FMCSA-approved ELDT theory training. Study at your own pace from any device. Start your trucking career today.</p>
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn-primary">Browse Courses <i class="fas fa-arrow-right" style="font-size: 0.875rem;"></i></a>
+                    <a href="#" class="btn-secondary">Free Practice Test</a>
+                </div>
+                <div class="trust-badges">
+                    <div class="badge">
+                        <div class="badge-icon"><i class="fas fa-check"></i></div>
+                        <span>FMCSA Registered</span>
+                    </div>
+                    <div class="badge">
+                        <div class="badge-icon"><i class="fas fa-star"></i></div>
+                        <span>BBB A+ Rated</span>
+                    </div>
+                    <div class="badge">
+                        <div class="badge-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <span>All 50 States</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <div class="course-preview-header">
+                        <span class="course-title">Class A ELDT Theory</span>
+                        <span style="color: var(--success); font-weight: 600; font-size: 0.875rem;">65% Complete</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <ul class="lesson-list">
+                        <li class="lesson-item">
+                            <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                            <span>Control Systems & Dashboard</span>
+                        </li>
+                        <li class="lesson-item">
+                            <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                            <span>Pre & Post Trip Inspection</span>
+                        </li>
+                        <li class="lesson-item">
+                            <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                            <span>Basic Vehicle Controls</span>
+                        </li>
+                        <li class="lesson-item">
+                            <span style="color: var(--text-muted);"><i class="far fa-circle"></i></span>
+                            <span style="color: var(--text-muted);">Shifting & Backing</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar">
+        <div class="trust-container">
+            <div class="trust-item">
+                <div class="trust-icon"><i class="fas fa-mobile-alt"></i></div>
+                <span>Learn on Any Device</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon"><i class="fas fa-bolt"></i></div>
+                <span>Instant FMCSA Reporting</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon"><i class="fas fa-graduation-cap"></i></div>
+                <span>Self-Paced Learning</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon"><i class="fas fa-dollar-sign"></i></div>
+                <span>Affordable Pricing</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="section-header">
+            <h2>Choose Your CDL Path</h2>
+            <p>FMCSA-approved courses designed to prepare you for your CDL permit exam and beyond.</p>
+        </div>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-image">
+                    <i class="fas fa-truck-moving"></i>
+                </div>
+                <div class="course-content">
+                    <span class="course-tag">Most Popular</span>
+                    <h3>Class A CDL Theory</h3>
+                    <p>Complete ELDT theory training for combination vehicles. Covers general knowledge, air brakes, and combination vehicles.</p>
+                    <div class="course-meta">
+                        <span class="course-price">$995</span>
+                        <span class="course-duration"><i class="far fa-clock"></i> 40 Hours</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-image" style="background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 100%);">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="course-content">
+                    <span class="course-tag" style="background: rgba(30,58,95,0.1); color: #1e3a5f;">Class B</span>
+                    <h3>Class B CDL Theory</h3>
+                    <p>Training for single vehicles over 26,000 lbs. Perfect for straight trucks, dump trucks, and delivery vehicles.</p>
+                    <div class="course-meta">
+                        <span class="course-price">$795</span>
+                        <span class="course-duration"><i class="far fa-clock"></i> 30 Hours</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-image" style="background: linear-gradient(135deg, #7c2d12 0%, #9a3412 100%);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="course-content">
+                    <span class="course-tag" style="background: rgba(124,45,18,0.1); color: #7c2d12;">Endorsement</span>
+                    <h3>Hazmat Certification</h3>
+                    <p>Required for transporting hazardous materials. Covers safety, security, and emergency procedures.</p>
+                    <div class="course-meta">
+                        <span class="course-price">$149</span>
+                        <span class="course-duration"><i class="far fa-clock"></i> 4 Hours</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-image" style="background: linear-gradient(135deg, #581c87 0%, #7c3aed 100%);">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <div class="course-content">
+                    <span class="course-tag" style="background: rgba(88,28,135,0.1); color: #581c87;">School Bus</span>
+                    <h3>School Bus Endorsement</h3>
+                    <p>Specialized training for school bus drivers. Includes passenger safety and loading procedures.</p>
+                    <div class="course-meta">
+                        <span class="course-price">$199</span>
+                        <span class="course-duration"><i class="far fa-clock"></i> 8 Hours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Get your CDL certification in four simple steps</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Enroll Online</h3>
+                <p>Choose your course and complete enrollment in minutes. Immediate access to all materials.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Study at Your Pace</h3>
+                <p>Complete theory training on any device. Videos, quizzes, and interactive content.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Pass the Exam</h3>
+                <p>Take the final exam. Unlimited retakes included. We report directly to FMCSA.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Get Your Permit</h3>
+                <p>Receive your ELDT certificate and proceed to your behind-the-wheel training.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Ready to Start Your CDL Journey?</h2>
+            <p>Join thousands of successful students who started their trucking careers with Oasis Enterprises Academy.</p>
+            <a href="#" class="btn-white">Get Started Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="#">Class A CDL</a></li>
+                    <li><a href="#">Class B CDL</a></li>
+                    <li><a href="#">Hazmat Endorsement</a></li>
+                    <li><a href="#">School Bus</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Free Practice Test</a></li>
+                    <li><a href="#">FMCSA Guidelines</a></li>
+                    <li><a href="#">Study Guides</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Business Partners</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.5rem;"><i class="fas fa-phone" style="margin-right: 0.5rem; color: var(--accent);"></i> 877-361-88840</li>
+                    <li style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.5rem;"><i class="fas fa-envelope" style="margin-right: 0.5rem; color: var(--accent);"></i> info@oasisenterprisesacademy.com</li>
+                    <li style="color: var(--text-muted); font-size: 0.875rem;"><i class="fas fa-clock" style="margin-right: 0.5rem; color: var(--accent);"></i> Mon-Fri: 8AM-6PM EST</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Oasis Enterprises Academy. All rights reserved. FMCSA Registered Training Provider.</p>
+        </div>
+    </footer>
+</body>
+</html>
